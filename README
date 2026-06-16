@@ -1,0 +1,29 @@
+# Industrial Edge AI PCB Anomaly Inspection Platform
+
+An end-to-end computer vision deployment pipeline engineered to detect manufacturing defects (`mouse_bite`, `open_circuit`, `missing_hole`) on PCB substrates in real-time. This project focuses on high-efficiency edge optimization, compiling a native PyTorch graph down to an optimized ONNX Runtime layer, and serving telemetry data via an interactive Streamlit dashboard enclosed in a lightweight Docker container.
+
+## Performance Benchmarks & Engineering Metrics
+By porting the model from standard PyTorch structures over to the **ONNX Runtime engine**, CPU hardware utilization was massively streamlined, achieving a severe reduction in per-frame execution latency:
+
+* **Native PyTorch Inference Latency:** `79.67 ms` / frame
+* **Optimized ONNX Inference Latency:** `39.49 ms` / frame
+* **Total Performance Uplift:** **`50.4% Latency Reduction`** (Over 2x speed efficiency gains on local edge hardware).
+
+---
+
+## System Architecture & Stack
+* **Model Framework:** YOLOv8 (Custom Trained)
+* **Optimization Layer:** ONNX Runtime (C++ compiled tracking engine)
+* **Web Telemetry Interface:** Streamlit & OpenCV Header Parsing
+* **Containerization & DevOps:** Docker & Windows Subsystem for Linux (WSL 2)
+
+---
+
+## Rapid Deployment via Docker
+
+This platform is completely containerized to eliminate "dependency hell" and guarantee identical operating environments across industrial edge gateways or cloud instances.
+
+### 1. Build the Production Image
+Open a terminal inside the root project directory and execute:
+```bash
+docker build -t edge-pcb-inspector .
